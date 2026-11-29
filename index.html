@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PianoDOCO: Free Piano Course, 45 Songs</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f2;--card:#fff;--tx:#1d1a17;--mu:#6b645c;--ac:#b8432f;--ln:#e6dfd5;--bl:#1d1a17;--wh:#fff;--hl:#f0b429}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#211e1b;--tx:#f3eee7;--mu:#a39a8f;--ac:#e8745f;--ln:#38332e;--bl:#0c0b0a;--wh:#eee8df}}
+:root[data-theme="dark"]{--bg:#171513;--card:#211e1b;--tx:#f3eee7;--mu:#a39a8f;--ac:#e8745f;--ln:#38332e;--bl:#0c0b0a;--wh:#eee8df}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,'Times New Roman',serif}
+.w{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:8px 0}
+h2{font-size:20px;margin:28px 0 10px}
+.mu{color:var(--mu)}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.acct{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font:14px system-ui,sans-serif;max-width:100%}
+.acct input{font:inherit;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);width:200px;max-width:100%}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:10px;padding:8px 14px;background:var(--ac);color:var(--on,#fff);cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font:600 13px system-ui,sans-serif}
+.chips span{padding:3px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--ln)}
+.chips span.on{background:var(--hl);color:#000;border-color:var(--hl)}
+.kb{position:relative;height:150px;display:flex;user-select:none;touch-action:manipulation;margin-top:10px}
+.k{flex:1;background:var(--wh);border:1px solid #8886;border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;font:10px system-ui,sans-serif;color:#555;padding-bottom:4px;cursor:pointer}
+.b{position:absolute;top:0;width:5%;height:90px;background:var(--bl);border-radius:0 0 5px 5px;cursor:pointer;z-index:2;transform:translateX(-50%)}
+.k.on,.b.on{background:var(--hl)!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lv{text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--ln);padding:10px;font:14px system-ui,sans-serif;line-height:1.3}
+.lv b{display:block;font-size:12px;color:var(--mu)}.lv.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.lv.d{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+ol{padding-left:20px;margin:8px 0}
+.tag{font:600 12px system-ui,sans-serif;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+select{font:14px system-ui,sans-serif;padding:7px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+.tabs{display:flex;gap:8px;margin-top:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#fkb{height:230px}#fkb .b{width:4.2%;height:140px;color:#aaa;font:10px system-ui,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}#fkb .k{font-size:12px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font:700 26px Georgia,serif;margin-bottom:8px}.brand svg{width:40px;height:40px}
+.dash{margin-top:14px;border-radius:14px 14px 0 0;overflow:hidden;background:#14110f;border:1px solid var(--ln);border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2a2521}
+.stats div{background:#1b1714;padding:8px 10px;color:#a39a8f;font:11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;min-width:0}
+.stats b{display:block;color:#f3eee7;font:700 18px system-ui,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp{height:3px;background:#2a2521}.dp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hl),var(--ac))}
+.ins{background:#1b1714;color:#f3eee7;padding:9px 12px;font:600 14px system-ui,sans-serif;border-top:1px solid #2a2521;border-left:4px solid var(--hl);min-height:38px}
+#cv{display:block;width:100%;height:220px}.dash+.kb{margin-top:0}
+.pal{margin-top:12px;font:14px system-ui,sans-serif}
+.pal summary{cursor:pointer;display:inline-block;padding:7px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sw button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln)}
+.sw button.on{box-shadow:0 0 0 3px var(--tx)}
+.sw button.g{width:auto;height:30px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);box-shadow:none}
+#course{display:flex;flex-direction:column}
+#sb{position:fixed;z-index:50;width:48px;height:48px;border-radius:50%;padding:0;font-size:22px;box-shadow:0 4px 16px #0005}
+#sp{position:fixed;z-index:49;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:16px;padding:14px;box-shadow:0 14px 44px #0006;font:14px system-ui,sans-serif}
+#sp .sh{font-weight:700;margin:16px 0 8px}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.wpc{width:70px;height:46px;padding:0;border:1px solid var(--ln);border-radius:10px;position:relative;overflow:hidden}
+.wpc span{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font:600 10px system-ui,sans-serif;padding:2px 0;text-align:center}
+.wpc.on{box-shadow:0 0 0 3px var(--ac)}
+.wr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln)}
+.wr button{padding:4px 10px;margin-left:4px}.wr button:disabled{opacity:.35;cursor:default}
+#cg button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+#wel{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background:radial-gradient(900px 500px at 15% 10%,color-mix(in srgb,var(--ac) 35%,transparent),transparent),radial-gradient(800px 500px at 90% 90%,color-mix(in srgb,var(--hl) 30%,transparent),transparent),var(--bg);transition:opacity .35s,transform .35s}
+#wel[hidden]{display:none}#wel.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#wbars{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#wbars i{position:absolute;top:-160px;width:4.2%;border-radius:8px;opacity:.5;animation:wf linear infinite}
+@keyframes wf{to{transform:translateY(calc(100vh + 180px))}}
+@media (prefers-reduced-motion:reduce){#wbars i{animation:none;top:25%}}
+.wcard{position:relative;margin:auto;max-width:480px;width:100%;text-align:center;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:24px;padding:28px 22px;box-shadow:0 20px 60px #0004}
+.wcard svg{width:84px;height:84px;filter:drop-shadow(0 6px 14px #0004)}
+#wem{width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif;margin:4px 0 14px}
+.wbtns{display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto 14px}.wbtns button{padding:12px 14px;font-size:15px}.wbtns button[hidden]{display:none}
+</style></head><body><div class="w">
+<div class="top"><div><div class="brand"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#b8432f"/><g stroke="#b8432f" stroke-width="2.5"><rect x="40" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="75.2" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="110.4" y="60" width="35.2" height="140" rx="6" fill="#f0b429"/><rect x="145.6" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="180.8" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/></g><g fill="#1d1a17"><rect x="64.2" y="60" width="22" height="84" rx="4"/><rect x="99.4" y="60" width="22" height="84" rx="4"/><rect x="169.8" y="60" width="22" height="84" rx="4"/></g></svg><span>PianoDOCO</span></div><div class="tag">100% free · no payment ever</div><h1>Learn Piano in 45 Songs</h1>
+<p class="mu" style="max-width:520px;margin:0">One song per level, from your very first note to concert-hall pieces. Every level is open, so jump in anywhere.</p></div>
+<div class="acct" id="acct"></div></div>
+<div class="bar"><i id="pb"></i></div><div class="mu" id="pt" style="font:13px system-ui"></div>
+
+<div class="tabs"><button id="tc">📘 Course</button><button id="tf" class="g">🎹 Free Play</button></div>
+<div id="free" hidden><div class="card"><div class="tag">Free mode</div><h2 style="margin:4px 0">Play anything you like</h2>
+<div class="mu">Tap the keys, or use your computer keyboard: A S D F G H J = white keys (C–B), W E T Y U = black keys. Same as the course. Use the octave buttons to move the keys up or down.</div>
+<div class="row"><select id="fw" aria-label="Sound"><option value="triangle">Soft piano</option><option value="sine">Pure sine</option><option value="square">Organ</option><option value="sawtooth">Bright synth</option></select>
+<select id="fd" aria-label="Sustain"><option value="0.5">Short notes</option><option value="1.2" selected>Medium notes</option><option value="2.8">Long notes</option></select>
+<button class="g" id="od">Octave −</button><span id="ol" class="mu" style="font:600 14px system-ui"></span><button class="g" id="ou">Octave +</button></div>
+<div class="row"><button id="rc">● Record</button><button class="g" id="pl">▶ Play recording</button><button class="g" id="cl">Clear</button><span id="rs" class="mu" style="font:13px system-ui"></span></div></div>
+<div class="kb" id="fkb" aria-label="Free play piano"></div></div>
+<div id="course"><div class="wg" id="wg-lesson"><div class="card" id="lesson"></div></div>
+<div class="wg" id="wg-player">
+<div class="dash"><div class="stats" id="st"></div><div class="dp"><i id="dpb"></i></div><div class="ins" id="ins"></div><canvas id="cv" aria-label="Falling notes animation"></canvas></div>
+<div class="kb" id="kb" aria-label="Piano keyboard"></div>
+<div class="row"><button id="pp">▶ Play song</button><span class="mu" id="ph" style="font:13px system-ui"></span></div>
+<p class="mu" style="font:13px system-ui;margin:6px 0 0">Tap the keys, or use your computer keyboard: A S D F G H J = white keys (C–B), W E T Y U = black keys.</p>
+
+</div><div class="wg" id="wg-levels"><h2>Beginner · Levels 1–15</h2><div class="grid" id="g1"></div>
+<h2>Intermediate · Levels 16–30</h2><div class="grid" id="g2"></div>
+<h2>Advanced · Levels 31–45</h2><div class="grid" id="g3"></div></div>
+</div><p class="mu" style="font-size:13px;margin-top:30px">© PianoDOCO · All songs are public-domain compositions. For advanced levels, pair these lessons with a free score from IMSLP.org.</p>
+</div>
+<div id="wel" role="dialog" aria-modal="true" aria-labelledby="wt"><div id="wbars"></div><div class="wcard">
+<svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#b8432f"/><g stroke="#b8432f" stroke-width="2.5"><rect x="40" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="75.2" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="110.4" y="60" width="35.2" height="140" rx="6" fill="#f0b429"/><rect x="145.6" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/><rect x="180.8" y="60" width="35.2" height="140" rx="6" fill="#faf7f2"/></g><g fill="#1d1a17"><rect x="64.2" y="60" width="22" height="84" rx="4"/><rect x="99.4" y="60" width="22" height="84" rx="4"/><rect x="169.8" y="60" width="22" height="84" rx="4"/></g></svg>
+<div class="tag" style="margin-top:8px">Welcome to</div>
+<h1 id="wt" style="margin:2px 0 8px;font-size:clamp(34px,9vw,50px)">PianoDOCO</h1>
+<p class="mu" style="margin:0 0 14px">Learn piano from your very first note to concert pieces, one song at a time.</p>
+<div class="chips" style="justify-content:center"><span>🎵 45 songs</span><span>🎹 Free play piano</span><span>✨ 100% free</span><span>📱 Works offline</span></div>
+<input id="wem" type="email" placeholder="Email (optional, to save progress)" aria-label="Email, optional">
+<div class="wbtns"><button id="wgo">▶ Start learning</button><button id="wcont" class="g" hidden></button><button id="wfree" class="g">🎹 Free play</button></div>
+<label class="mu" style="font:13px system-ui,sans-serif"><input type="checkbox" id="wnv"> Don’t show this again</label>
+</div></div>
+<button id="sb" aria-label="Settings" aria-expanded="false" title="Settings">⚙️</button>
+<div id="sp" hidden role="dialog" aria-label="Settings">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">⚙️ Settings</b><button class="g" id="sx" aria-label="Close">✕</button></div>
+<div class="sh">Accent colour <span class="mu">(25 choices)</span></div><div class="sw" id="sw"></div>
+<div class="sh">Wallpaper themes</div><div class="row2" id="wp"></div>
+<div class="sh">Widget layout</div><div id="wl"></div>
+<div class="wr"><label><input type="checkbox" id="xa"> Sign-in box</label><button class="g" id="xs">Side: Right</button></div>
+<div class="wr"><label><input type="checkbox" id="xp"> Progress bar</label><span></span></div>
+<div class="sh">Settings button corner</div><div class="row2" id="cg"><button class="g" data-k="tl">↖ Top left</button><button class="g" data-k="tr">↗ Top right</button><button class="g" data-k="bl">↙ Bottom left</button><button class="g" data-k="br">↘ Bottom right</button></div>
+<div class="wr"><span>Welcome screen</span><button class="g" id="xw">Show again</button></div>
+<div style="margin-top:16px"><button class="g" id="xr">Reset all settings</button></div>
+</div>
+<script>
+const S=[
+["Mary Had a Little Lamb","Folk","E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4","Meet your right hand: thumb on C, one finger per key."],
+["Twinkle, Twinkle, Little Star","Folk","C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4","Your first jump: C up to G."],
+["Hot Cross Buns","Folk","E4 D4 C4 E4 D4 C4 C4 C4 C4 C4 D4 D4 D4 D4 E4 D4 C4","Repeated notes train steady rhythm."],
+["Ode to Joy","Beethoven","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4","Five-finger position, smooth legato."],
+["Jingle Bells (chorus)","Pierpont","E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4","Play it bouncy and short (staccato)."],
+["Au Clair de la Lune","French folk","C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4","Count 4 beats; hold the last note."],
+["London Bridge","Folk","G4 A4 G4 F4 E4 F4 G4 D4 E4 F4 E4 F4 G4","Practice moving between neighbouring fingers."],
+["Row, Row, Row Your Boat","Folk","C4 C4 C4 D4 E4 E4 D4 E4 F4 G4","Feel the 6/8 lilt: two big beats."],
+["Amazing Grace","Traditional","G4 C5 E5 D5 C5 E5 D5 C5 A4 G4","First pickup (upbeat) note, 3/4 time."],
+["When the Saints Go Marching In","Traditional","C4 E4 F4 G4 C4 E4 F4 G4 C4 E4 F4 G4 E4 C4 E4 D4","Add a simple left-hand C."],
+["Brahms’ Lullaby","Brahms","E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4","Gentle volume, rocking waltz feel."],
+["Greensleeves","Traditional","A4 C5 D5 E5 F5 E5 D5 B4 G4 A4 B4 C5","Minor key mood; learn the left-hand Am chord."],
+["Canon in D (theme)","Pachelbel","F#5 E5 D5 C#5 B4 A4 B4 C#5","Your first black keys, plus a falling pattern."],
+["Für Elise (opening)","Beethoven","E5 D#5 E5 D#5 E5 B4 D5 C5 A4","Fast alternating fingers; start slowly."],
+["Minuet in G","Petzold","D5 G4 A4 B4 C5 D5 G4 G4 E5 C5 D5 E5 F#5 G5 G4 G4","Hands together for the first time."],
+["Scarborough Fair","Traditional","","Modal sound; left-hand broken chords."],
+["Danny Boy","Traditional","","Long phrases; shape them like singing."],
+["Simple Gifts","Shaker","","Dotted rhythms and steady left hand."],
+["Musette in D","Bach (attr.)","","Drone bass under a lively melody."],
+["Minuet in G minor","Bach (attr.)","","Two-voice independence."],
+["Prelude in C (BWV 846)","Bach","","Arpeggio patterns and pedal basics."],
+["Gymnopédie No. 1","Satie","","Soft touch and gentle pedal."],
+["Clair de Lune (opening)","Debussy","","Colour, rubato and pedalling."],
+["Moonlight Sonata, 1st mvt","Beethoven","","Triplet flow in the right hand."],
+["Turkish March","Mozart","","Grace notes and crisp staccato."],
+["Sonata Facile, K. 545","Mozart","","Alberti bass and clean scales."],
+["Arabesque No. 1","Debussy","","Cross-rhythms: 3 against 2."],
+["Liebesträum No. 3 (theme)","Liszt","","Hand-crossing and singing tone."],
+["Maple Leaf Rag","Joplin","","Ragtime syncopation, left-hand leaps."],
+["The Entertainer","Joplin","","Swing the rhythm; keep the bass steady."],
+["Rondo in D","Mozart","","Ornaments and clear phrasing."],
+["Nocturne Op. 9 No. 2","Chopin","","Ornamented melody over rolling bass."],
+["Prelude Op. 28 No. 4","Chopin","","Voicing: melody above repeated chords."],
+["Minute Waltz","Chopin","","Fast finger agility and evenness."],
+["Pathétique, 2nd mvt","Beethoven","","Cantabile line with inner voices."],
+["Träumerei","Schumann","","Rubato and long arcs of phrase."],
+["Fugue in C minor (WTC I)","Bach","","Three-voice counterpoint."],
+["Prelude in C# minor","Rachmaninoff","","Heavy chords, huge dynamic range."],
+["Fantaisie-Impromptu","Chopin","","Polyrhythm: 4 against 3."],
+["Ballade No. 1","Chopin","","Storytelling, pacing and big climaxes."],
+["Revolutionary Étude","Chopin","","Left-hand speed and stamina."],
+["Waltz in A-flat, Op. 42","Chopin","","Fast broken-chord elegance."],
+["La Campanella","Liszt","","Leaps, repeated notes and precision."],
+["Appassionata, 3rd mvt","Beethoven","","Power, endurance and control."],
+["Hungarian Rhapsody No. 2","Liszt","","Showmanship and virtuoso technique."],
+["Piano Concerto No. 2, 1st mvt (solo reduction)","Rachmaninoff","","Orchestral sound at the piano."]];
+const steps=[
+ t=>["Find the first note on the keyboard above.","Press ‘Hear it’ and watch the keys light up.","Play right hand slowly, then at a steady pulse.","Repeat 3 times with no mistakes to finish."],
+ t=>["Listen to a recording, then read the score (free on IMSLP).","Practise each hand separately in 4-bar chunks.","Combine hands at half speed with a metronome.","Add dynamics and pedal; perform it start to finish."],
+ t=>["Study the structure: mark sections and key changes.","Slow practice in small units; isolate hard passages.","Build speed 5 BPM at a time with a metronome.","Shape phrasing and tone, then record yourself."]];
+const NS=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const f=n=>{const m=/^([A-G]#?)(\d)$/.exec(n);return 440*Math.pow(2,(NS.indexOf(m[1])+12*(+m[2]+1)-69)/12)};
+let ac,cur=0,done=new Set(),user='',tm=[],freeOn=false,base=4,wave='triangle',dur=1.2,rec=false,recT=0,take=[],fmap={};
+function snd(n){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=wave;o.frequency.value=f(n);g.gain.setValueAtTime(wave=='triangle'||wave=='sine'?.4:.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function lit(n,on){document.querySelectorAll('[data-n="'+n+'"]').forEach(e=>e.classList.toggle('on',on))}
+function hit(n){snd(n);lit(n,1);setTimeout(()=>lit(n,0),180)}
+const kb=document.getElementById('kb'),W=[],keys='asdfghj',bk={w:'C#4',e:'D#4',t:'F#4',y:'G#4',u:'A#4'};
+for(let o=4;o<=5;o++)['C','D','E','F','G','A','B'].forEach(l=>W.push(l+o));
+W.forEach((n,i)=>{const d=document.createElement('div');d.className='k';d.dataset.n=n;d.textContent=n;d.onpointerdown=()=>hit(n);kb.appendChild(d)});
+W.forEach((n,i)=>{if('CDFGA'.includes(n[0])){const nn=n[0]+'#'+n[1],d=document.createElement('div');d.className='b';d.dataset.n=nn;d.style.left=((i+1)/14*100)+'%';d.onpointerdown=()=>hit(nn);kb.appendChild(d)}});
+addEventListener('keydown',e=>{if(freeOn||e.repeat||/INPUT/.test(e.target.tagName))return;const i=keys.indexOf(e.key);if(i>=0)hit(W[i]);else if(bk[e.key])hit(bk[e.key])});
+function key(){return 'pc_'+(user||'guest')}
+function load(){try{done=new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){done=new Set()}}
+function save(){try{localStorage.setItem(key(),JSON.stringify([...done]))}catch(e){}}
+function acct(){const a=document.getElementById('acct');
+ a.innerHTML=user?`Signed in as <b>${user}</b> <button class="g" id="so">Sign out</button>`:`<div style="margin-bottom:6px">Optional: save progress with your email</div><input id="em" type="email" placeholder="you@email.com"> <button id="si">Save</button>`;
+ if(user)so.onclick=()=>{user='';try{localStorage.removeItem('pc_user')}catch(e){}load();acct();draw()};
+ else si.onclick=()=>{const v=em.value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v)){em.focus();return}user=v;try{localStorage.setItem('pc_user',v)}catch(e){}load();acct();draw()}}
+var ACC='#f0b429',STEP=480,LOOK=2200,raf=0,t0=0,played=0,parts=[],running=false,WI={};
+W.forEach(function(n,i){WI[n]=i});
+function nx(n,w){var u=w/14,m=/^([A-G])(#?)(\d)$/.exec(n),i=WI[m[1]+m[3]];return m[2]?[(i+1)*u-u*.3,u*.6,1]:[i*u+2,u-4,0]}
+function hue(n){return NS.indexOf(n.replace(/\d/,''))*30}
+function notes(){var s=S[cur][2];return s?s.split(' '):[]}
+function render(el){
+ var c=document.getElementById('cv'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;if(!w)return;
+ if(c.width!=Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.shadowBlur=0;
+ var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#14110f');g.addColorStop(1,'#2a1c17');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(255,255,255,.06)';for(var i=1;i<14;i++){x.beginPath();x.moveTo(i*w/14,0);x.lineTo(i*w/14,h);x.stroke()}
+ var ns=notes(),k=h/LOOK;
+ ns.forEach(function(n,i){var b=h-(i*STEP-el)*k,t=b-STEP*.9*k,yt=Math.max(t,0),yb=Math.min(b,h);if(yb-yt<2)return;
+  var p=nx(n,w),hh=hue(n),on=el>=i*STEP&&el<i*STEP+STEP*.9;
+  x.fillStyle='hsl('+hh+',90%,'+(on?72:58)+'%)';x.shadowColor='hsl('+hh+',100%,60%)';x.shadowBlur=on?26:10;
+  x.beginPath();if(x.roundRect)x.roundRect(p[0],yt,p[1],yb-yt,6);else x.rect(p[0],yt,p[1],yb-yt);x.fill();
+  x.shadowBlur=0;if(yb-yt>16){x.font='700 13px system-ui,sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.7)';x.strokeText(n,p[0]+p[1]/2,yb-7);x.fillStyle='#fff';x.fillText(n,p[0]+p[1]/2,yb-7)}});
+ x.shadowColor=ACC;x.shadowBlur=14;x.fillStyle=ACC;x.fillRect(0,h-3,w,3);x.shadowBlur=0;
+ if(running&&el>=0){var ci=Math.floor(el/STEP);if(ci<ns.length){var cn=ns[ci],ph=(el%STEP)/STEP;x.textAlign='left';x.font='800 46px system-ui,sans-serif';x.fillStyle='hsl('+hue(cn)+',90%,65%)';x.globalAlpha=1-ph*.35;x.fillText(cn,16,52);x.globalAlpha=1;if(ns[ci+1]){x.font='600 14px system-ui,sans-serif';x.fillStyle='rgba(243,238,231,.7)';x.fillText('Next: '+ns[ci+1],18,76)}}}
+ if(!running){x.fillStyle='rgba(243,238,231,.75)';x.font='600 15px system-ui,sans-serif';x.textAlign='center';x.fillText(ns.length?'Press \u25b6 Hear it to watch the song fall':'Note animation is available on levels 1\u201315',w/2,h/2-10)}}
+function drawParts(){var c=document.getElementById('cv'),x=c.getContext('2d');parts=parts.filter(function(p){return p[4]>0});
+ parts.forEach(function(p){p[0]+=p[2];p[1]+=p[3];p[3]+=.12;p[4]-=.025;x.globalAlpha=Math.max(p[4],0);x.fillStyle='hsl('+p[5]+',100%,70%)';x.beginPath();x.arc(p[0],p[1],2.5,0,6.3);x.fill()});x.globalAlpha=1}
+function dashIdle(){cancelAnimationFrame(raf);running=false;parts=[];var ns=notes(),el=document.getElementById('st');if(!el)return;
+ el.innerHTML='<div>Tempo<b>'+(ns.length?60000/STEP+' BPM':'\u2013')+'</b></div><div>Notes<b id="pr">0 / '+ns.length+'</b></div><div>Length<b>'+(ns.length?(ns.length*STEP/1000).toFixed(1)+' s':'\u2013')+'</b></div><div>Now playing<b id="np">\u2013</b></div>';
+ document.getElementById('dpb').style.width='0';document.querySelectorAll('.chips span').forEach(function(s){s.classList.remove('on')});setIns('Focus: '+S[cur][3]);render(-900);ppUpdate()}
+function demo(){cancelAnimationFrame(raf);var ns=notes();played=0;parts=[];running=true;ppUpdate();t0=performance.now()+1200;setIns('Get ready! Place your hands on the keys. '+S[cur][3]);
+ var run=function(){var el=performance.now()-t0,c=document.getElementById('cv'),w=c.clientWidth,h=c.clientHeight;
+  while(played<ns.length&&el>=played*STEP){var n=ns[played],p=nx(n,w),q=played;hit(n);for(var j=0;j<16;j++)parts.push([p[0]+p[1]/2,h-4,(Math.random()-.5)*3,-Math.random()*3.5-1,1,hue(n)]);
+   document.querySelectorAll('.chips span').forEach(function(s,i){s.classList.toggle('on',i==q)});
+   document.getElementById('np').textContent=n;setIns(instr(ns,q));played++;document.getElementById('pr').textContent=played+' / '+ns.length}
+  document.getElementById('dpb').style.width=Math.max(0,Math.min(100,el/(ns.length*STEP)*100))+'%';
+  render(el);drawParts();
+  if(el<ns.length*STEP+700)raf=requestAnimationFrame(run);else setTimeout(dashIdle,500)};
+ run()}
+addEventListener('resize',function(){if(!running)dashIdle()});
+var FING={C4:1,D4:2,E4:3,F4:4,G4:5};
+function semi(n){var m=/^([A-G]#?)(\d)$/.exec(n);return NS.indexOf(m[1])+12*(+m[2])}
+function setIns(t){var e=document.getElementById('ins');if(e)e.textContent=t}
+function instr(ns,i){var n=ns[i],f=FING[n],ft=f?' (finger '+f+')':'';
+ if(i==ns.length-1)return 'Last note! Play '+n+ft+' and hold it gently.';
+ if(!i)return 'Start with '+n+ft+'. Keep your wrist relaxed.';
+ var d=semi(n)-semi(ns[i-1]);
+ if(!d)return 'Same key again: '+n+ft+'. Keep the beat even.';
+ if(Math.abs(d)<=2)return (d>0?'Step up':'Step down')+' to '+n+ft+'.';
+ return (d>0?'Jump up':'Jump down')+' to '+n+ft+'. Move your hand with it.'}
+function ppUpdate(){var b=document.getElementById('pp'),h=document.getElementById('ph');if(!b)return;var n=notes().length;b.disabled=!n;b.style.opacity=n?1:.5;b.textContent=running?'\u25a0 Stop':'\u25b6 Play song';h.textContent=n?S[cur][0]:'Play-along animation is for levels 1\u201315'}
+document.getElementById('pp').onclick=function(){if(running)dashIdle();else demo()};
+function draw(){
+ const s=S[cur],tier=cur<15?0:cur<30?1:2,L=document.getElementById('lesson'),ns=s[2]?s[2].split(' '):[];
+ L.innerHTML=`<div class="tag">Level ${cur+1} of 45 · ${['Beginner','Intermediate','Advanced'][tier]}</div><h2 style="margin:4px 0">${s[0]}</h2><div class="mu">${s[1]} · Focus: ${s[3]}</div>
+ ${ns.length?`<div class="chips">${ns.map(n=>`<span>${n}</span>`).join('')}</div><button id="hr">▶ Hear it</button> `:`<p class="mu" style="margin:10px 0">Full score: free on IMSLP.org. Use the keyboard below to warm up on the key’s scale.</p>`}
+ <ol>${steps[tier]().map(x=>`<li>${x}</li>`).join('')}</ol>
+ <button id="dn" class="${done.has(cur)?'g':''}">${done.has(cur)?'✓ Completed (tap to undo)':'Mark level complete'}</button>
+ <button class="g" id="nx">Next level →</button>`;
+ if(ns.length)hr.onclick=demo;
+ dn.onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);save();draw()};
+ nx.onclick=()=>{cur=Math.min(44,cur+1);draw();scrollTo({top:0,behavior:'smooth'})};
+ [1,2,3].forEach(t=>{const g=document.getElementById('g'+t);g.innerHTML='';for(let i=(t-1)*15;i<t*15;i++){const b=document.createElement('button');b.className='lv'+(i==cur?' sel':'')+(done.has(i)?' d':'');b.innerHTML=`<b>Level ${i+1}${done.has(i)?' ✓':''}</b>${S[i][0]}`;b.onclick=()=>{cur=i;draw();scrollTo({top:0,behavior:'smooth'})};g.appendChild(b)}});
+ pb.style.width=done.size/45*100+'%';pt.textContent=done.size+' of 45 levels complete';dashIdle()}
+try{user=localStorage.getItem('pc_user')||''}catch(e){}
+load();acct();draw();
+const $=id=>document.getElementById(id),FW=['a','s','d','f','g','h','j'],FB=['w','e','t','y','u'],BI=[0,1,3,4,5,7,8,10,11,12];
+function fhit(n){hit(n);if(rec)take.push([n,performance.now()-recT])}
+function fbuild(){const k=$('fkb'),Wf=[];k.innerHTML='';fmap={};for(let o=base;o<base+2;o++)'CDEFGAB'.split('').forEach(l=>Wf.push(l+o));
+ Wf.forEach((n,i)=>{const d=document.createElement('div');d.className='k';d.dataset.n=n;d.textContent=n;d.onpointerdown=()=>fhit(n);k.appendChild(d);if(FW[i])fmap[FW[i]]=n});
+ BI.forEach((wi,j)=>{const n=Wf[wi][0]+'#'+Wf[wi][1],d=document.createElement('div');d.className='b';d.dataset.n=n;d.textContent='';d.style.left=((wi+1)/14*100)+'%';d.onpointerdown=()=>fhit(n);k.appendChild(d);if(FB[j])fmap[FB[j]]=n});
+ $('ol').textContent='C'+base+' – B'+(base+1)}
+function mode(f){freeOn=f;$('free').hidden=!f;$('course').hidden=f;$('tc').className=f?'g':'';$('tf').className=f?'':'g';if(f)fbuild();else dashIdle()}
+$('tc').onclick=()=>mode(false);$('tf').onclick=()=>mode(true);
+$('fw').onchange=e=>wave=e.target.value;$('fd').onchange=e=>dur=+e.target.value;
+$('od').onclick=()=>{base=Math.max(1,base-1);fbuild()};$('ou').onclick=()=>{base=Math.min(5,base+1);fbuild()};
+$('rc').onclick=()=>{rec=!rec;if(rec){take=[];recT=performance.now()}$('rc').textContent=rec?'■ Stop recording':'● Record';$('rs').textContent=rec?'Recording… play some notes':take.length+' notes saved'};
+$('pl').onclick=()=>{if(rec)$('rc').click();take.forEach(([n,t])=>setTimeout(()=>hit(n),t))};
+$('cl').onclick=()=>{take=[];rec=false;$('rc').textContent='● Record';$('rs').textContent='Cleared'};
+addEventListener('keydown',e=>{if(!freeOn||e.repeat||/INPUT|SELECT/.test(e.target.tagName))return;const n=fmap[e.key.toLowerCase()];if(n)fhit(n)});
+var PAL=[['Terracotta','#b8432f'],['Crimson','#c62840'],['Rose','#d6336c'],['Pink','#e0559b'],['Magenta','#b5179e'],['Purple','#7b2cbf'],['Violet','#5f3dc4'],['Lavender','#9775fa'],['Indigo','#4263eb'],['Blue','#1c7ed6'],['Sky','#1098c9'],['Cyan','#0b9fb5'],['Teal','#0f9b8e'],['Emerald','#12a150'],['Green','#3f9b2f'],['Lime','#7aa310'],['Gold','#d4a017'],['Amber','#e08a00'],['Orange','#e8590c'],['Coral','#f0624d'],['Brick','#9c3b2a'],['Brown','#8d5524'],['Slate','#5c6b7a'],['Charcoal','#495057'],['Navy','#1d3f8c']];
+function applyAcc(hex,sv){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),d=mx-mn,h=0;
+ if(d){h=mx==R?((G-B)/d)%6:mx==G?(B-R)/d+2:(R-G)/d+4;h=Math.round(h*60);if(h<0)h+=360}
+ var lum=.299*R+.587*G+.114*B,s=document.documentElement.style;
+ s.setProperty('--ac',hex);s.setProperty('--hl','hsl('+h+',90%,62%)');s.setProperty('--on',lum>.65?'#1d1a17':'#fff');ACC=hex;
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=hex;
+ document.querySelectorAll('#sw button[data-c]').forEach(function(x){x.classList.toggle('on',x.dataset.c==hex)});
+ if(sv)try{localStorage.setItem('pc_acc',hex)}catch(e){}
+ if(!running)render(-900)}
+function resetAcc(){var s=document.documentElement.style;['--ac','--hl','--on'].forEach(function(k){s.removeProperty(k)});ACC='#f0b429';
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#b8432f';
+ document.querySelectorAll('#sw button[data-c]').forEach(function(x){x.classList.remove('on')});
+ try{localStorage.removeItem('pc_acc')}catch(e){}if(!running)render(-900)}
+(function(){var sw=document.getElementById('sw');PAL.forEach(function(p){var b=document.createElement('button');b.title=p[0];b.setAttribute('aria-label',p[0]);b.dataset.c=p[1];b.style.background=p[1];b.onclick=function(){applyAcc(p[1],1)};sw.appendChild(b)});
+ var r=document.createElement('button');r.className='g';r.textContent='Reset';r.onclick=resetAcc;sw.appendChild(r);
+ var v='';try{v=localStorage.getItem('pc_acc')||''}catch(e){}if(v)applyAcc(v)})();
+var WP=[['Default','',null],['Sunset','linear-gradient(135deg,#ffd6a5,#ffadad 50%,#cdb4db)',0],['Ocean','linear-gradient(160deg,#a1c4fd,#c2e9fb)',0],['Mint','linear-gradient(135deg,#d4fc79,#96e6a1)',0],['Peach sky','linear-gradient(135deg,#fff1eb,#ace0f9)',0],['Lavender','linear-gradient(135deg,#e0c3fc,#8ec5fc)',0],['Sakura','linear-gradient(135deg,#ffe3ec,#ffc2d4)',0],['Paper grid','linear-gradient(#0001 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#0001 1px,transparent 1px) 0 0/24px 24px,#faf7f2',0],['Midnight','radial-gradient(1.5px 1.5px at 20% 30%,#fffa,transparent),radial-gradient(1px 1px at 70% 60%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff8,transparent),radial-gradient(1px 1px at 85% 20%,#fff9,transparent),linear-gradient(180deg,#0b1026,#1b1f4b)',1],['Aurora','linear-gradient(135deg,#0f2027,#203a43 45%,#2c5364)',1],['Piano room','repeating-linear-gradient(90deg,#16130f 0 56px,#201c17 56px 58px)',1],['Charcoal','linear-gradient(160deg,#232526,#414345)',1]];
+var WN={lesson:'Lesson card',player:'Piano & dashboard',levels:'Level list'};
+var ST={wp:0,order:['lesson','player','levels'],hide:{},side:'right',corner:'br',prog:1,acct:1};
+try{var sv2=JSON.parse(localStorage.getItem('pc_set')||'null');if(sv2)for(var k in sv2)ST[k]=sv2[k]}catch(e){}
+ST.order=ST.order.filter(function(k){return WN[k]});Object.keys(WN).forEach(function(k){if(ST.order.indexOf(k)<0)ST.order.push(k)});
+function stSave(){try{localStorage.setItem('pc_set',JSON.stringify(ST))}catch(e){}}
+function stApply(){
+ ST.order.forEach(function(k,i){var e=document.getElementById('wg-'+k);if(e){e.style.order=i;e.style.display=ST.hide[k]?'none':''}});
+ document.getElementById('acct').style.display=ST.acct?'':'none';
+ document.querySelector('.top').style.flexDirection=ST.side=='left'?'row-reverse':'';
+ document.querySelector('.bar').style.display=document.getElementById('pt').style.display=ST.prog?'':'none';
+ var w=WP[ST.wp]||WP[0],b=document.body.style,r=document.documentElement;
+ if(w[1]){b.background=w[1];b.backgroundAttachment='fixed'}else{b.background='';b.backgroundAttachment=''}
+ if(w[2]===1)r.setAttribute('data-theme','dark');else if(w[2]===0)r.setAttribute('data-theme','light');else r.removeAttribute('data-theme');
+ var sb=document.getElementById('sb'),sp=document.getElementById('sp'),c=ST.corner;
+ ['top','bottom','left','right'].forEach(function(k){sb.style[k]='auto';sp.style[k]='auto'});
+ if(c[0]=='t'){sb.style.top='calc(14px + env(safe-area-inset-top,0px))';sp.style.top='calc(72px + env(safe-area-inset-top,0px))'}else{sb.style.bottom='calc(14px + env(safe-area-inset-bottom,0px))';sp.style.bottom='calc(72px + env(safe-area-inset-bottom,0px))'}
+ if(c[1]=='l'){sb.style.left='14px';sp.style.left='14px'}else{sb.style.right='14px';sp.style.right='14px'}
+ if(!running)dashIdle()}
+function mv(i,d){var o=ST.order,t=o[i];o[i]=o[i+d];o[i+d]=t;stSave();stApply();stBuild()}
+function stBuild(){
+ var wp=document.getElementById('wp');wp.innerHTML='';
+ WP.forEach(function(w,i){var b=document.createElement('button');b.title=w[0];b.setAttribute('aria-label','Wallpaper '+w[0]);b.className='wpc'+(i==ST.wp?' on':'');b.style.background=w[1]||'var(--bg)';b.innerHTML='<span>'+w[0]+'</span>';b.onclick=function(){ST.wp=i;stSave();stApply();stBuild()};wp.appendChild(b)});
+ var wl=document.getElementById('wl');wl.innerHTML='';
+ ST.order.forEach(function(k,i){var r=document.createElement('div');r.className='wr';
+  r.innerHTML='<label><input type="checkbox" '+(ST.hide[k]?'':'checked')+'> '+WN[k]+'</label><span><button class="g" '+(i?'':'disabled')+' aria-label="Move up">\u2191</button><button class="g" '+(i<ST.order.length-1?'':'disabled')+' aria-label="Move down">\u2193</button></span>';
+  var bt=r.querySelectorAll('button'),cb=r.querySelector('input');
+  cb.onchange=function(){ST.hide[k]=!cb.checked;stSave();stApply()};
+  bt[0].onclick=function(){mv(i,-1)};bt[1].onclick=function(){mv(i,1)};wl.appendChild(r)});
+ document.getElementById('xa').checked=!!ST.acct;document.getElementById('xp').checked=!!ST.prog;
+ document.getElementById('xs').textContent='Side: '+(ST.side=='left'?'Left':'Right');
+ document.querySelectorAll('#cg button').forEach(function(b){b.classList.toggle('on',b.dataset.k==ST.corner)})}
+(function(){var sp=document.getElementById('sp'),sb=document.getElementById('sb');
+ function tg(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o?'true':'false')}
+ sb.onclick=function(){tg(sp.hidden)};document.getElementById('sx').onclick=function(){tg(false)};
+ addEventListener('keydown',function(e){if(e.key=='Escape')tg(false)});
+ document.getElementById('xa').onchange=function(e){ST.acct=e.target.checked?1:0;stSave();stApply()};
+ document.getElementById('xp').onchange=function(e){ST.prog=e.target.checked?1:0;stSave();stApply()};
+ document.getElementById('xs').onclick=function(){ST.side=ST.side=='left'?'right':'left';stSave();stApply();stBuild()};
+ document.querySelectorAll('#cg button').forEach(function(b){b.onclick=function(){ST.corner=b.dataset.k;stSave();stApply();stBuild()}});
+ document.getElementById('xr').onclick=function(){ST={wp:0,order:['lesson','player','levels'],hide:{},side:'right',corner:'br',prog:1,acct:1};try{localStorage.removeItem('pc_set')}catch(e){}resetAcc();stApply();stBuild()};
+ stApply();stBuild()})();
+(function(){var wl=document.getElementById('wel'),sp=document.getElementById('sp');
+ var bx=document.getElementById('wbars');for(var i=0;i<16;i++){var d=document.createElement('i');d.style.left=(2+i*6.1)+'%';d.style.animationDelay=(-Math.random()*10)+'s';d.style.animationDuration=(6+Math.random()*7)+'s';d.style.height=(40+Math.random()*100)+'px';d.style.background='hsl('+(i*23%360)+',85%,60%)';bx.appendChild(d)}
+ function nextLevel(){for(var i=0;i<45;i++)if(!done.has(i))return i;return 44}
+ function open(){wl.hidden=false;wl.classList.remove('out');document.body.style.overflow='hidden';var c=document.getElementById('wcont');c.hidden=!done.size;c.textContent='\u25b6 Continue at Level '+(nextLevel()+1);document.getElementById('wgo').focus()}
+ function close(){wl.hidden=true;document.body.style.overflow=''}
+ function remember(){var v=document.getElementById('wem').value.trim().toLowerCase();if(/^\S+@\S+\.\S+$/.test(v)){user=v;try{localStorage.setItem('pc_user',v)}catch(e){}load();acct();draw()}}
+ function go(f){remember();if(document.getElementById('wnv').checked){try{localStorage.setItem('pc_welcome','0')}catch(e){}}
+  [['C4',0],['E4',140],['G4',280],['C5',420]].forEach(function(a){setTimeout(function(){hit(a[0])},a[1])});
+  wl.classList.add('out');setTimeout(close,380);if(f)f()}
+ document.getElementById('wgo').onclick=function(){go(function(){mode(false)})};
+ document.getElementById('wfree').onclick=function(){go(function(){mode(true)})};
+ document.getElementById('wcont').onclick=function(){go(function(){mode(false);cur=nextLevel();draw()})};
+ addEventListener('keydown',function(e){if(e.key=='Escape'&&!wl.hidden)close()});
+ document.getElementById('xw').onclick=function(){try{localStorage.removeItem('pc_welcome')}catch(e){}sp.hidden=true;open()};
+ var skip=false;try{skip=localStorage.getItem('pc_welcome')=='0'}catch(e){}
+ if(skip)close();else open()})();
+</script></body></html>
