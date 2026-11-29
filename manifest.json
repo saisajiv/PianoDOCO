@@ -1,0 +1,23 @@
+{
+  "name": "PianoDOCO - Free Piano Course",
+  "short_name": "PianoDOCO",
+  "description": "Learn piano free - one song per level, from your very first note to concert-hall pieces.",
+  "start_url": "/PianoDOCO/",
+  "scope": "/PianoDOCO/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f2",
+  "theme_color": "#b8432f",
+  "icons": [
+    {
+      "src": "/PianoDOCO/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/PianoDOCO/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
